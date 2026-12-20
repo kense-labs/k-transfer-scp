@@ -1,6 +1,6 @@
 namespace transfer_scp;
 import std;
-import .internal.core;
+import .internal.transfer_scp_core;
 
 struct ScpResult {
     ok:        bool = false,
@@ -23,7 +23,7 @@ fn copy_remote(header: const u8[:], payload_len: i64, name_out: u8[>..]&) -> Scp
     if header.len < 9 || header[0] != 67 || header[5] != 32 {
         return ScpResult { ok: false, rc: 1, .. };
     }
-    let mode = core::parse_octal4(header[1..5]);
+    let mode = transfer_scp_core::parse_octal4(header[1..5]);
     if mode < 0 {
         return ScpResult { ok: false, rc: 1, .. };
     }
@@ -34,12 +34,12 @@ fn copy_remote(header: const u8[:], payload_len: i64, name_out: u8[>..]&) -> Scp
     if sp2 <= 6 || sp2 + 1 >= header.len {
         return ScpResult { ok: false, rc: 1, .. };
     }
-    let size = core::parse_dec(header[6..sp2]);
+    let size = transfer_scp_core::parse_dec(header[6..sp2]);
     if size < 0 {
         return ScpResult { ok: false, rc: 1, .. };
     }
     let fname = header[sp2 + 1..];
-    if !core::safe_basename(fname) {
+    if !transfer_scp_core::safe_basename(fname) {
         return ScpResult { ok: false, rc: 2, .. };
     }
     if size != payload_len {

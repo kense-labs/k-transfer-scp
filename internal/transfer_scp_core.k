@@ -1,4 +1,4 @@
-namespace core;
+namespace transfer_scp_core;
 import std;
 
 fn parse_octal4(s: const u8[:]) -> i64 {
