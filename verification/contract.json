@@ -1,0 +1,8 @@
+{
+  "scope": "SCP 协议头解析与安全防注入（CVE-2019-6111）：校验 C<octal> <size> <basename>，严禁路径分隔符与 .. 遍历，校验字节一致。",
+  "domain": "合法 SCP 协议头、八进制权限位、非法文件名注入及实际载荷字节不符组合。",
+  "mutant": [
+    "size != payload_len",
+    "size < payload_len"
+  ]
+}
