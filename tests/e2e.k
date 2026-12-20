@@ -19,5 +19,19 @@ fn main() {
     // 03: zero-byte file copy
     let r0 = transfer_scp::copy_remote("C0600 0 empty", 0, name);
     assert(r0.ok && r0.completed && name[..] == "empty");
+    // diagnostic coverage
+    assert(transfer_scp::scp_diagnostic(0) == "ok");
+    assert(transfer_scp::scp_diagnostic(1) == "malformed_scp_header");
+    assert(transfer_scp::scp_diagnostic(2) == "unsafe_scp_target_filename");
+    assert(transfer_scp::scp_diagnostic(3) == "payload_size_mismatch");
+    assert(transfer_scp::scp_diagnostic(99) == "unknown_scp_error");
+    assert(transfer_scp::scp_diagnostic(-1) == "unknown_scp_error");
+    // edge coverage
+    let e4 = transfer_scp::copy_remote("short", 0, keep);
+    assert(!e4.ok && e4.rc == 1);
+    let e5 = transfer_scp::copy_remote("C0644 10nospace", 10, keep);
+    assert(!e5.ok && e5.rc == 1);
+    let e6 = transfer_scp::copy_remote("C0644 xx a.txt", 10, keep);
+    assert(!e6.ok && e6.rc == 1);
     print("E2E OK");
 }

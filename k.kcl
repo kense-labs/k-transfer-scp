@@ -1,6 +1,6 @@
 package {
     name = "transfer_scp"
-    version = "0.1.1"
+    version = "0.1.2"
     license = "MIT"
     edition = "2026"
     description = "K0511 K 文件复制适配 (网络服务 / 文件传输)"
