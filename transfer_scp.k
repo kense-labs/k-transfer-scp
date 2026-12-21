@@ -10,7 +10,7 @@ struct ScpResult {
     completed: bool = false,
 }
 
-fn scp_diagnostic(rc: i64) -> const u8[:] {
+inline fn scp_diagnostic(rc: i64) -> const u8[:] {
     if rc == 0 { return "ok"; }
     if rc == 1 { return "malformed_scp_header"; }
     if rc == 2 { return "unsafe_scp_target_filename"; }
@@ -19,7 +19,7 @@ fn scp_diagnostic(rc: i64) -> const u8[:] {
 }
 
 // Header: "C0644 1024 file.txt"
-fn copy_remote(header: const u8[:], payload_len: i64, name_out: u8[>..]&) -> ScpResult {
+inline fn copy_remote(header: const u8[:], payload_len: i64, name_out: u8[>..]&) -> ScpResult {
     if header.len < 9 || header[0] != 67 || header[5] != 32 {
         return ScpResult { ok: false, rc: 1, .. };
     }

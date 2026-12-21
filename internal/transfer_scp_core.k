@@ -1,7 +1,7 @@
 namespace transfer_scp_core;
 import std;
 
-fn parse_octal4(s: const u8[:]) -> i64 {
+inline fn parse_octal4(s: const u8[:]) -> i64 {
     if s.len != 4 { return -1; }
     var v: i64 = 0;
     for i in 4 {
@@ -12,7 +12,7 @@ fn parse_octal4(s: const u8[:]) -> i64 {
     return v;
 }
 
-fn parse_dec(s: const u8[:]) -> i64 {
+inline fn parse_dec(s: const u8[:]) -> i64 {
     if s.len == 0 { return -1; }
     var v: i64 = 0;
     for i in s.len {
@@ -25,7 +25,7 @@ fn parse_dec(s: const u8[:]) -> i64 {
 }
 
 // Strict basename check (blocks '/', '\', "..", ".", empty, NUL/CRLF)
-fn safe_basename(name: const u8[:]) -> bool {
+inline fn safe_basename(name: const u8[:]) -> bool {
     if name.len == 0 || name.len > 64 { return false; }
     if name == "." || name == ".." { return false; }
     for i in name.len {
